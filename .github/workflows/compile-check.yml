@@ -69,9 +69,9 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: EthLib/.lake
-          key: pq-evm-blueprints-lean-v4.36.0-ethlib-7e6e4b91-${{ hashFiles('imports.txt') }}
+          key: pq-evm-blueprints-lean-v4.36.0-ethlib-102cfcdc-${{ hashFiles('imports.txt') }}
           restore-keys: |
-            pq-evm-blueprints-lean-v4.36.0-ethlib-7e6e4b91-
+            pq-evm-blueprints-lean-v4.36.0-ethlib-102cfcdc-
       - name: Setup Lean and dependencies
         run: |
           set -euo pipefail
@@ -81,7 +81,7 @@ jobs:
           if [ ! -d EthLib/.git ]; then
             mkdir -p EthLib && git init -q EthLib
             git -C EthLib remote add origin https://github.com/ethereum/EthLib.git 2>/dev/null || true
-            git -C EthLib fetch -q --depth 1 origin 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c
+            git -C EthLib fetch -q --depth 1 origin 102cfcdca98a8fd0979a0ca5d354147007f1ec96
             git -C EthLib checkout -q FETCH_HEAD
           fi
           cd EthLib
